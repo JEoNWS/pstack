@@ -27,3 +27,8 @@ OpenSea 워커는 `git -C <OpenSea> worktree add`로 OpenSea 밖 폴더(`D:/Work
 ## 보고
 | 기능 | 결과 | 확인한 것 (명령과 실패 수) | 사람이 볼 것 |
 | --- | --- | --- | --- |
+| 0. Orca 문서를 스킬 안으로 | 통과, 합침 (검증 2회, 1회 불통과 후 고침) | 깨끗한 clone에서 `npx skills add <clone> -p -s poteto-mode -a claude-code --copy -y`: 바꾸기 전 `harness/orca.md` 없음 → 바꾼 뒤 있음, Orca 줄이 그 파일을 가리킴. `codex-policy.py --check` 0. 첫 검증이 문서 안의 "your harness file"이 사라진 문장을 가리키는 것을 잡아 한 구절 고침 | 설치본의 Models 표(`docs/harness/claude-code.md`)는 설치되지 않음(문서에 그렇게 적힘). `SKILL.md:106`의 antigravity 문서도 같은 처지(원본 줄, 범위 밖) |
+| 1. 3판 걷어내기 | 통과 (검증 1회), PR #1 | `git ls-files` 3판 파일 0개, `rg` 0건, `dotnet build` 0 오류, `dotnet test` Core 221 + Server 78 통과 0 실패(main과 같음). 게임 코드·데이터 변경 0. `CLAUDE.md`를 옛 판과 줄 단위로 비교해 남길 것이 모두 있음 | 남은 3판 흔적: `docs/decision-log.md` 교훈 규칙의 `/arch-correct`, `docs/data-map.md:7`, `docs/design-principles.md:91`, `.gitattributes:41`, 규칙표의 "레인" |
+| 2. 자동 시험 | 통과 (검증 1회), PR #1 초록불 | 로컬: `run:` 줄 그대로 통과, 테스트를 깨면 종료 1, 되돌리면 통과. GitHub: https://github.com/Nexelon-JeonWS/OpenSea/pull/1 의 `dotnet` 작업 57초 통과, Server 78 + Core 221 통과 0 실패 | 없음 |
+| 3. pstack 설치 | 통과 (검증 1회) | `npx -y skills add D:/Work/WSPlayGround/pstack -g -a claude-code --skill '*' --copy -y --no-telemetry`: 61개 복사. 커밋된 cycle-02와 `diff -r` 차이 0, 링크 0, 기존 사용자 스킬 8개 그대로 | 설치 기록(`~/.agents/.skill-lock.json`)의 출처가 로컬 포크 폴더. pstack을 main에 합친 뒤 `JEoNWS/pstack`에서 다시 받을 것. 새 세션에서 `/poteto-mode`가 뜨는지는 다음 주기 첫 사용 때 |
+| 4. GitHub 저장소 | 완료 | `gh repo view`: PRIVATE. 원격 main ba1707a. 새 clone에서 LFS 31개 모두 내용까지 받아짐. 3판 slot-1 작업 폴더와 `cycle-07-T42`(main에 없는 커밋 0) 삭제. PR #1 열림 | PR #1을 보고 합치기. 받기 전에 메인 폴더의 `.claude/settings.json` 로컬 변경을 버릴 것 |
