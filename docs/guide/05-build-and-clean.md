@@ -50,9 +50,9 @@ When a bug has a cheap local test path, the whole prompt can be two words:
 
 In context, that's enough. [`/tdd`](../../skills/tdd/SKILL.md) writes the smallest test that fails for the intended reason, then the fix, then reruns the test. If a test would need broad harness setup or brittle mocks, the skill says so and uses the closest executable check instead. Don't force a test where a real command is stronger evidence.
 
-## Load the TypeScript rules by name
+## Load the C# and Unity rules by name
 
-[`typescript-best-practices`](../../skills/typescript-best-practices/SKILL.md) turns the type-system principles into concrete rules: discriminated unions, `unknown` at boundaries, exhaustive variants, schema-derived types. It doesn't load on its own, so type `/typescript-best-practices` when a task touches `.ts` or `.tsx` files.
+[`csharp-unity-best-practices`](../../skills/csharp-unity-best-practices/SKILL.md) turns the type-system principles into concrete C# rules: closed variants, parsing at boundaries, exhaustive switches, engine-free game rules with seeded randomness and ticks. It also covers the Unity mistakes games keep making, such as per-frame lookups and `?.` on destroyed objects. It doesn't load on its own, so type `/csharp-unity-best-practices` when a task touches `.cs` files.
 
 ## Clean before you commit
 
