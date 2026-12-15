@@ -47,6 +47,17 @@ agy plugin install https://github.com/backnotprop/pstack
 
 The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
 
+### Requirements on Windows
+
+The shell scripts run in Git Bash. `poteto-mode`'s `scripts/worktree-audit.sh` needs `jq` (PR column) and `rg` (last-chat column), which Git for Windows does not ship. Claude Code's own `rg` is a shell function, not a program on `PATH`, so scripts can't call it. Install both, then open a new Git Bash:
+
+```bash
+winget install jqlang.jq
+winget install BurntSushi.ripgrep.MSVC
+```
+
+`watch-pr` needs [Bun](https://bun.sh). `statechart` runs with `node` 22.18 or later, and its first TLA+ run needs [mise](https://mise.jdx.dev) and network access, or `TLA2TOOLS` and `JAVA` set.
+
 ## Skills
 
 Cursor's original README is [further down this page](#pstack).

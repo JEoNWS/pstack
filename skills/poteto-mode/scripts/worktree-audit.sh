@@ -119,11 +119,14 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	# Most recent chat whose transcript operated in this worktree. Match path
 	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
 	# Search the main repo's transcript dirs and the worktree's own.
+	# Windows transcripts write the path JSON-escaped (D:\\a\\b), and rg prints
+	# backslash file names there, so match either separator and pass names NUL-split.
+	wt_re=$(printf '%s' "$wt" | sed 's#/#(/|\\\\\\\\)#g')
 	last="-"; last_ts=0
 	dirs=$( { transcript_dirs "$main_wt"; transcript_dirs "$wt"; } | sort -u)
 	if [ -n "$dirs" ]; then
-		f=$(printf '%s\n' "$dirs" | tr '\n' '\0' | xargs -0 rg -l -e "${wt}/" -e "${wt}\"" 2>/dev/null \
-			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
+		f=$(printf '%s\n' "$dirs" | tr '\n' '\0' | xargs -0 rg -l -0 -e "${wt_re}(/|\\\\\\\\|\")" 2>/dev/null \
+			| xargs -0 stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi
 	fi
