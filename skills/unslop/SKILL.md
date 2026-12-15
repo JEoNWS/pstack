@@ -10,6 +10,8 @@ Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Pres
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
+In text that is not English, apply what each rule means. The word and phrase lists apply to English only.
+
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 5. No vague attributions ("experts believe"). Name the source or delete.
 7. No AI vocabulary: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.

@@ -113,7 +113,7 @@ pstack was written for Cursor. In another harness (Claude Code, Codex, Pi, OpenC
 
 ## Writing the reply
 
-Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
+Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Write chat, questions, reports, and PR bodies in the language the human writes in, and keep commit messages and PR titles in English `type(scope): subject`.
 
 ## Playbooks
 
