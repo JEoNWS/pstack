@@ -1,3 +1,43 @@
+# JEoNWS/pstack fork
+
+This repo, [JEoNWS/pstack](https://github.com/JEoNWS/pstack), is a fork of [backnotprop/pstack](https://github.com/backnotprop/pstack). backnotprop/pstack is the standalone mirror of Cursor's pstack. This fork is the pstack that our Unity game projects share. It is set up for Claude Code on Windows, with Orca starting the worker agents.
+
+## Install this fork
+
+```bash
+npx -y skills add JEoNWS/pstack -g -a claude-code --skill '*' --copy -y
+```
+
+This installs every skill in this fork for Claude Code at user level. It copies the files instead of linking them.
+
+## What this fork changes
+
+These changes sit on `main` on top of backnotprop/pstack.
+
+- **Orca workers.** When `ORCA_TERMINAL_HANDLE` is set and `orca --version` runs, `poteto-mode` starts each agent that writes or verifies code as an Orca worker in its own tab and worktree. Read-only lookups stay session subagents. The rules are in [`skills/poteto-mode/harness/orca.md`](./skills/poteto-mode/harness/orca.md).
+- **Windows.** [Requirements on Windows](#requirements-on-windows) lists the tools to install. [`skills/poteto-mode/scripts/worktree-audit.sh`](./skills/poteto-mode/scripts/worktree-audit.sh) fills its last-chat column from Windows transcripts, which write paths with backslashes. The `watch-pr` test runs its fake `gh` on Windows. The worktree cleanup playbook skips the macOS-only simulator cleanup on Windows and Linux.
+- **`create-unity-ci` skill.** [`/create-unity-ci`](./skills/create-unity-ci/SKILL.md) writes `.github/workflows/ci.yml` for a Unity repo. The workflow runs `dotnet build` and `dotnet test` on the repo's plain .NET test projects for every pull request. It does not run Unity Editor tests.
+- **The human's language.** `poteto-mode` and its workers write chat, questions, reports, and PR bodies in the language the human writes in. Commit messages and PR titles stay in English as `type(scope): subject`. The rules are in [`skills/poteto-mode/SKILL.md`](./skills/poteto-mode/SKILL.md), [`skills/poteto-mode/worker.md`](./skills/poteto-mode/worker.md), and [`skills/poteto-mode/playbooks/opening-a-pr.md`](./skills/poteto-mode/playbooks/opening-a-pr.md). [`unslop`](./skills/unslop/SKILL.md) applies the meaning of each rule to text that is not English.
+
+## Taking upstream changes
+
+Nothing syncs this fork automatically. backnotprop/pstack copies Cursor's files onto its `upstream` branch and merges that branch into its `main`, as [MIRROR.md](./MIRROR.md) describes. This fork keeps the same `upstream` branch. To take new changes, fetch the mirror, point `upstream` at the mirror's `upstream`, and merge the mirror's `main`, which already holds that merge:
+
+```bash
+git remote add mirror https://github.com/backnotprop/pstack.git   # once
+git fetch mirror
+git switch main
+git branch -f upstream mirror/upstream
+git merge mirror/main
+git push origin main upstream
+```
+
+A conflict means the mirror changed a line this fork also changed. Keep the mirror's new meaning and reapply this fork's change.
+
+## Korean and the rest of this page
+
+[README.ko.md](./README.ko.md) has this section in Korean. The mirror's README follows this section, with [install details](#install), [Windows requirements](#requirements-on-windows), and the [skill list](#skills). Cursor's original README comes after it, at [pstack](#pstack).
+
 <!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
 <h1 align="center">pstack — standalone mirror</h1>
 
