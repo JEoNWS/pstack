@@ -49,7 +49,7 @@ Use the repo's default branch for `push`. For a test project outside the solutio
 A workflow that was never run is a draft. Before handing it over:
 
 1. Run every `run:` line from the file locally, in order, from the repo root, copied verbatim. Each must exit 0 and the test step must report at least one test run.
-2. Break one test on purpose, run the `dotnet test` line again, confirm a non-zero exit, then restore the test.
+2. Break one test on purpose, run every `run:` line again in order (the test line has `--no-build`, so without the build line it tests the old DLL and passes), confirm the test step exits non-zero, then restore the test and run them once more to see exit 0.
 3. Check the file parses as YAML (`python -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" .github/workflows/ci.yml`, or any YAML parser present).
 
 A local run is a stand-in for the runner: it does not prove the ubuntu SDK install, path case, or line endings. Say so, and name the first pull request whose check run will prove them.
