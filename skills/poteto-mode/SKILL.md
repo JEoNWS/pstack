@@ -26,6 +26,7 @@ The remaining triggers live only here:
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
+- The operator corrects you → in the PR that fixes it, run **correct** so the mistake can't recur.
 - Long or unattended work → **show-me-your-work**.
 
 ## Principles
