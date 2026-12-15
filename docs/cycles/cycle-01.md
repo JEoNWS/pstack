@@ -23,6 +23,7 @@
 기능 1과 6은 같은 파일(`skills/poteto-mode/SKILL.md`)을 고쳐서 워커 하나에게 묶는다. 2와 4는 각자 워커 하나. 워커는 이 저장소(`D:\Work\WSPlayGround\pstack`)에서 `cycle-01`로부터 자기 git 워크트리를 만들어 일한다.
 
 사람 승인: 2026-12-15 「굿」
+테스트 변경 승인: skills/poteto-mode/scripts/watch-pr/github.test.ts (2026-12-15 「ㅇㅇ 등록하고 나 방식으로 해」, 가짜 gh를 Windows에서도 돌게)
 
 ## 보고
 | 기능 | 결과 | 확인한 것 (명령과 실패 수) | 사람이 볼 것 |
