@@ -1,6 +1,6 @@
 # pstack in Orca
 
-Orca runs each worker agent in its own tab and worktree, so the operator can watch it. Use this file when `ORCA_TERMINAL_HANDLE` is set and `orca --version` runs. Read your harness file first, such as `claude-code.md` in Claude Code. This file changes only where some `Task` calls run. `<pstack>` means the folder that holds `skills/` and `docs/`.
+Orca runs each worker agent in its own tab and worktree, so the operator can watch it. Use this file when `ORCA_TERMINAL_HANDLE` is set and `orca --version` runs. Read the Harness section of `SKILL.md` first. This file changes only where some `Task` calls run. `<skill>` means the absolute path of the `poteto-mode` skill folder, the folder that holds `SKILL.md`, `worker.md` and this file's `harness/` folder.
 
 Before you use an Orca command, check it against `orca orchestration <command> --help` and `orca skills get orchestration --full` on this machine. Never pass a flag they do not list.
 
@@ -17,7 +17,7 @@ Run at most 2 Orca workers at once. Start the next one when a worker reports.
 
 ## Starting a worker
 
-1. Write the brief to a file with your file tool. Its first line is `Read <pstack>/skills/poteto-mode/worker.md before anything else.` For a `poteto-agent`, the second line is `Read <pstack>/skills/poteto-mode/SKILL.md in full, including its Principles section, before any work.` Then give the goal, the task, the branch, and the evidence that proves it is done.
+1. Write the brief to a file with your file tool. Its first line is `Read <skill>/worker.md before anything else.` For a `poteto-agent`, the second line is `Read <skill>/SKILL.md in full, including its Principles section, before any work.` Then give the goal, the task, the branch, and the evidence that proves it is done.
 2. Start the worker from your own workspace. Pass `--task-title`, because without it Orca titles the Task with the brief's first line, the same `worker.md` line for every worker.
 
 ```text
@@ -35,7 +35,7 @@ orca orchestration worker-start --environment local --spec-file <file> --task-ti
 | `subagent_type` | No flag. A `poteto-agent` gets the second brief line. |
 | `environment: "cloud"` or `"local"` | `--environment local --worktree new-child --name <name>`. Orca makes a new worktree under yours. |
 | `cloud_base_branch: <b>` | `--base-branch <b>`. Without it, pass the branch the work starts from. |
-| `model` with a Claude slug | `--model` and `--effort`, mapped with the Models table in `claude-code.md`. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
+| `model` with a Claude slug | `--model` and `--effort`, mapped with the Models table in the pstack repository's `docs/harness/claude-code.md`, which a skill install does not copy. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
 | `model` with a `gemini-*`, GPT or other non-Claude slug | Keep `--agent claude` and omit `--model`, so the worker runs on Claude's own default. Say so in your reply. |
 | `run_in_background: true` | Omit. Every worker runs on its own and Orca wakes you. |
 | `resume` | Start a fresh worker with the earlier report in its brief, per **Fresh subagents by default**. Message a live worker with `orca orchestration send --to dispatch:<dispatch_id> --subject <text> --body-file <file>` only when the work needs its state. |
