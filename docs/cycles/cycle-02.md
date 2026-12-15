@@ -22,7 +22,7 @@
 순서: 사람이 `core.hooksPath`를 푼다 → 기능 0(pstack 워커)과 기능 1·2(OpenSea 워커 하나, 같은 브랜치라 묶음)를 동시에 → 기능 0 합친 뒤 기능 3 → 기능 4.
 OpenSea 워커는 `git -C <OpenSea> worktree add`로 OpenSea 밖 폴더(`D:/Work/WSPlayGround/opensea-wt/`)에 작업 폴더를 만든다.
 
-사람 승인:
+사람 승인: 2026-12-15 「ㅇㅇ 진행해 훅 경로 풀었어」
 
 ## 보고
 | 기능 | 결과 | 확인한 것 (명령과 실패 수) | 사람이 볼 것 |
