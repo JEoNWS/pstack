@@ -34,8 +34,12 @@ Editor PlayerPrefs are per OS user, keyed by `companyName` and `productName` fro
 
 ```powershell
 reg export "HKCU\Software\Unity\UnityEditor\<company>\<product>" "<evidence>/playerprefs-before.reg" /y
+# cleanup: import only merges, so delete the key first or values the run added stay
+reg delete "HKCU\Software\Unity\UnityEditor\<company>\<product>" /f
 reg import "<evidence>/playerprefs-before.reg"
 ```
+
+If the export failed because the key did not exist, cleanup only deletes it.
 
 ## Launch and drive
 
@@ -94,9 +98,9 @@ Read-only, before every drive:
 
 - The editor for `m_EditorVersion` exists.
 - The worktree has no `Temp/UnityLockfile` (an editor already has it open).
-- Each port the game needs is free before launch, and answers from the process you started after launch (a health endpoint if the server has one).
+- Each port the game needs is free before launch, and answers from the process you started after launch (a health endpoint if the server has one). Check that the listening process id is the one you recorded (`Get-NetTCPConnection -LocalPort <port> -State Listen`). A launcher such as `dotnet run` starts the server as a child, so run the built server directly.
 - The scaffolding folder is present in the worktree's `Assets/`.
 
 ## Cleanup
 
-Stop only the process ids you recorded at launch (`Start-Process -PassThru` in PowerShell gives the id). Never kill by name: `Unity.exe` may be the human's editor. A batch editor run exits on its own; stop it only if it outlives its timeout. Import the saved PlayerPrefs, then remove the worktree, which also deletes the scaffolding (`git -C <project> worktree remove --force <worktree>`; `--force` because `Library/` and the scaffolding are untracked). The evidence folder stays; list it after cleanup to prove it.
+Stop only the process ids you recorded at launch (`Start-Process -PassThru` in PowerShell gives the id). Never kill by name: `Unity.exe` may be the human's editor. A batch editor run exits on its own; stop it only if it outlives its timeout. Import the saved PlayerPrefs, then remove the worktree, which also deletes the scaffolding (`git -C <project> worktree remove --force <worktree>`; `--force` because `Library/` and the scaffolding are untracked). A skill that keeps the worktree for the next run deletes the scaffolding folder and the `.meta` file Unity made beside it instead. The evidence folder stays; list it after cleanup to prove it.
