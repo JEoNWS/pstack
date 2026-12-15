@@ -47,7 +47,7 @@ public abstract record MoveResult
 }
 ```
 
-The private constructor stops a plain `record X : MoveResult` outside the file. A derived record can still reach the protected copy constructor, so the set is closed by convention, not by the compiler. Records also give value equality, which tests lean on.
+The private constructor stops a plain `record X : MoveResult` outside its body. A derived record can still reach the protected copy constructor, so the set is closed by convention, not by the compiler. Records also give value equality, which tests lean on.
 
 ## Wrapped primitives
 
@@ -144,7 +144,7 @@ Turn them on for every assembly so the compiler tracks which references may be `
 -nowarn:CS8524
 ```
 
-The last two lines serve **Exhaustive switches** below. For one file, `#nullable enable` at the top does the same.
+The last two lines serve **Exhaustive switches** below. An assembly with its own `.asmdef` may not read the root file, so put the same `csc.rsp` next to that `.asmdef` and check that a missing enum case fails its build. For one file, `#nullable enable` at the top does the same.
 
 ```csharp
 // Don't. The signature promises a name and the body hands back null.
@@ -627,7 +627,7 @@ Don't mock what you can run. Engine-free rules run under plain `dotnet test`: a 
     <LangVersion>9.0</LangVersion>
     <Nullable>enable</Nullable>
     <WarningsAsErrors>CS8509</WarningsAsErrors>
-    <NoWarn>CS8524</NoWarn>
+    <NoWarn>$(NoWarn);CS8524</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Assets/Game/Rules/**/*.cs" />
