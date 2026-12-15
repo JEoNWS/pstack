@@ -1,0 +1,51 @@
+# pstack in Orca
+
+Orca runs each worker agent in its own tab and worktree, so the operator can watch it. Use this file when `ORCA_TERMINAL_HANDLE` is set and `orca --version` runs. Read your harness file first, such as `claude-code.md` in Claude Code. This file changes only where some `Task` calls run. `<pstack>` means the folder that holds `skills/` and `docs/`.
+
+Before you use an Orca command, check it against `orca orchestration <command> --help` and `orca skills get orchestration --full` on this machine. Never pass a flag they do not list.
+
+## Which Task runs where
+
+| `Task` | Where it runs |
+| --- | --- |
+| A `poteto-agent` that writes or verifies code in its own worktree | Orca worker |
+| A runner in `swarm`, `arena` or `interrogate` | Orca worker |
+| A verifier in the `shipping`, `autopilot-full` or `autopilot-stack` playbook | Orca worker |
+| A short read-only look, such as `how` or `recall`, or any `readonly: true` Task | Session subagent, mapped by your harness file |
+
+Run at most 2 Orca workers at once. Start the next one when a worker reports.
+
+## Starting a worker
+
+1. Write the brief to a file with your file tool. Its first line is `Read <pstack>/skills/poteto-mode/worker.md before anything else.` For a `poteto-agent`, the second line is `Read <pstack>/skills/poteto-mode/SKILL.md in full, including its Principles section, before any work.` Then give the goal, the task, the branch, and the evidence that proves it is done.
+2. Start the worker from your own workspace. Pass `--task-title`, because without it Orca titles the Task with the brief's first line, the same `worker.md` line for every worker.
+
+```text
+orca orchestration worker-start --environment local --spec-file <file> --task-title <title> --worktree new-child --name <name> --base-branch <branch> --agent claude
+```
+
+3. Read the receipt. Note its dispatch id. If the receipt has `next`, follow it. If the start fails, do not run it again. Read `failedStage` and load `references/recovery-and-cleanup.md` with `orca skills get orchestration --reference references/recovery-and-cleanup.md`.
+4. End your turn. Do not run `orca orchestration check`, `sleep` or a loop. `check` takes the mail that Orca would wake you with.
+
+## Task fields
+
+| Cursor | Orca |
+| --- | --- |
+| `Task` | `orca orchestration worker-start` as above |
+| `subagent_type` | No flag. A `poteto-agent` gets the second brief line. |
+| `environment: "cloud"` or `"local"` | `--environment local --worktree new-child --name <name>`. Orca makes a new worktree under yours. |
+| `cloud_base_branch: <b>` | `--base-branch <b>`. Without it, pass the branch the work starts from. |
+| `model` with a Claude slug | `--model` and `--effort`, mapped with the Models table in `claude-code.md`. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
+| `model` with a `gemini-*`, GPT or other non-Claude slug | Keep `--agent claude` and omit `--model`, so the worker runs on Claude's own default. Say so in your reply. |
+| `run_in_background: true` | Omit. Every worker runs on its own and Orca wakes you. |
+| `resume` | Start a fresh worker with the earlier report in its brief, per **Fresh subagents by default**. Message a live worker with `orca orchestration send --to dispatch:<dispatch_id> --subject <text> --body-file <file>` only when the work needs its state. |
+| `file_attachments` | List the paths in the brief. |
+
+## When Orca wakes you
+
+- A `worker_done` message carries the outcome, `succeeded` or `failed`. A failed outcome is a result. Never mark it completed.
+- Read the worker's output with `orca orchestration worker-read --dispatch <dispatch_id>`. Then review its branch as you would any subagent's work.
+- An `escalation` means the worker stopped without `worker_done`. Follow "When Orca wakes you" in `orca skills get orchestration --full`.
+- A worker in a new worktree stays open when its receipt says `keepOpenByDefault`. When no one will use its chat, close it with `orca orchestration worker-release --dispatch <dispatch_id>`. Remove its worktree with `orca worktree rm --worktree <selector>` after its branch has landed or been dropped.
+
+The worker reports with `orca orchestration send --type worker_done --task-id <task_id> --dispatch-id <dispatch_id> --outcome succeeded|failed --subject <text> --body-file <file>`. Orca puts these ids in the worker's brief, so the brief you write never needs them.
