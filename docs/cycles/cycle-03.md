@@ -1,0 +1,16 @@
+# 주기 03 — README에 포크 소개(영어·한국어)
+
+## 정한 것
+- README는 맨 위에 포크 소개 절만 더한다. 아래의 미러·Cursor 원본 부분은 그대로 둔다(원본 갱신과 부딪히지 않게).
+- 포크 소개는 영어로 README에, 같은 내용을 한국어로 `README.ko.md`에. 원본 README 부분은 번역하지 않고 링크한다.
+
+## 구조
+| 기능 | 어디에 | 어떻게 | 테스트 (작동하는지 하나) |
+| --- | --- | --- | --- |
+| 1. 포크 소개 (영어·한국어) | `README.md` 맨 위(배너·후원 문단 위), `README.ko.md` (새) | README 맨 위에 한 절: 이 포크가 무엇인지(JEoNWS/pstack, backnotprop/pstack 미러의 포크, Unity 게임 공용, Orca·Windows·Claude Code), 설치 명령 `npx -y skills add JEoNWS/pstack -g -a claude-code --skill '*' --copy -y`, 원본과 달라진 것(실제로 main에 있는 것만: Orca 워커로 띄우기 `skills/poteto-mode/harness/orca.md`, Windows 준비물·스크립트 수정, `create-unity-ci` 스킬, 사람의 언어로 보고·PR 본문), 원본 갱신 받는 법(`upstream` 브랜치 + git merge), 한국어판 링크. `README.ko.md`는 같은 내용을 한국어로, 영어 README의 아래 부분(설치 세부·스킬 목록·원본 README)은 링크로. 아직 안 된 계획은 적지 않는다 | README의 포크 절과 `README.ko.md`가 같은 항목을 같은 순서로 담고, 적힌 경로·명령이 모두 실제로 있다(파일 존재, `npx skills add --help`의 옵션), 두 파일 사이 링크가 맞다. 기존 README 줄은 지워지지 않는다(`git diff`에 `-` 줄 0) |
+
+사람 승인:
+
+## 보고
+| 기능 | 결과 | 확인한 것 (명령과 실패 수) | 사람이 볼 것 |
+| --- | --- | --- | --- |
