@@ -16,3 +16,4 @@
 | 기능 | 결과 | 확인한 것 (명령과 실패 수) | 사람이 볼 것 |
 | --- | --- | --- | --- |
 | 1. 포크 소개 (영어·한국어) | 통과, 합침 (검증 1회) | `git diff --numstat`: README.md +40 −0, README.ko.md +39. 링크한 파일 8개 존재, `npx skills add --help`에 `-g -a -s --copy -y` 있음, `npx skills add JEoNWS/pstack -l` 61개. 원본 갱신 명령 6줄을 스크래치 clone에서 그대로 실행해 종료 0. 앵커 5개를 github-slugger로 계산해 의도한 제목으로 감. 영어·한국어 문장 단위 대조 | 문구 "our Unity game projects". 원본 갱신은 미러의 `main`을 합침(`upstream`만 합치면 미러 쪽 수정이 빠짐). 한국어판에만 "원본 README는 번역하지 않았습니다." 한 줄 |
+| 1b. 포크 소개에 PR #1~#4 | 통과, 합침 (검증 1회) | `git diff`: README.md·README.ko.md 각 +4 −0, 「원본과 달라진 것」 안에만. 새 주장을 ci.yml, create-unity-ci SKILL.md·check_pr_format.py, opening-a-pr.md:11, worker.md:9, orca.md:13, SKILL.md:29, correct/SKILL.md와 줄 단위 대조. 링크 12개 존재. 브랜치 끝으로 `bun test` 56 통과 0 실패, `bun run typecheck` 0, `codex-policy.py --check` 0 | 한국어판이 PR 제목과 `##` 머리글을 둘 다 「제목」이라 부름(막지 않음) |
