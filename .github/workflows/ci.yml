@@ -20,5 +20,7 @@ jobs:
       - name: Typecheck watch-pr
         working-directory: skills/poteto-mode/scripts
         run: bun run typecheck
+      - name: Test PR format checks
+        run: python3 -m unittest discover -s skills/create-unity-ci/scripts/test -v
       - name: Check Codex openai.yaml policy
         run: python3 mirror-assets/codex-policy.py --check

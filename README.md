@@ -89,7 +89,7 @@ In Antigravity, you can also install pstack as a plugin. Then you type skills as
 agy plugin install https://github.com/backnotprop/pstack
 ```
 
-The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
+The [Antigravity adapter](./skills/poteto-mode/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
 
 ### Requirements on Windows
 
@@ -100,7 +100,7 @@ winget install jqlang.jq
 winget install BurntSushi.ripgrep.MSVC
 ```
 
-`watch-pr` needs [Bun](https://bun.sh). `statechart` runs with `node` 22.18 or later, and its first TLA+ run needs [mise](https://mise.jdx.dev) and network access, or `TLA2TOOLS` and `JAVA` set.
+`watch-pr` needs [Bun](https://bun.sh). `statechart` runs with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later, and its first TLA+ run needs [mise](https://mise.jdx.dev) and network access, or `TLA2TOOLS` and `JAVA` set.
 
 ## Skills
 
@@ -173,7 +173,7 @@ in claude code:
 
 claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run `/plugin`, open the **marketplaces** tab, select `cursor-plugins`, and choose **enable auto-update**. to update once by hand, run `claude plugin update pstack@cursor-plugins`.
 
-claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
+claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./skills/poteto-mode/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
 claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 

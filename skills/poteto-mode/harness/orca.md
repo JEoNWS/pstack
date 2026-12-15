@@ -9,7 +9,7 @@ Before you use an Orca command, check it against `orca orchestration <command> -
 | `Task` | Where it runs |
 | --- | --- |
 | A `poteto-agent` that writes or verifies code in its own worktree | Orca worker |
-| A runner in `swarm`, `arena` or `interrogate` | Orca worker |
+| A `swarm` worker, an `arena` runner or an `interrogate` reviewer | Orca worker |
 | A verifier in the `opening-a-pr`, `shipping`, `autopilot-full` or `autopilot-stack` playbook | Orca worker |
 | A short read-only look, such as `how` or `recall`, or any `readonly: true` Task | Session subagent, mapped by the Harness section of `SKILL.md` |
 
@@ -35,7 +35,7 @@ orca orchestration worker-start --environment local --spec-file <file> --task-ti
 | `subagent_type` | No flag. A `poteto-agent` gets the second brief line. |
 | `environment: "cloud"` or `"local"` | `--environment local --worktree new-child --name <name>`. Orca makes a new worktree under yours. |
 | `cloud_base_branch: <b>` | `--base-branch <b>`. Without it, pass the branch the work starts from. |
-| `model` with a Claude slug | `--model` and `--effort`, mapped with the Models table in the pstack repository's `docs/harness/claude-code.md`, which a skill install does not copy. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
+| `model` with a Claude slug | `--model` and `--effort`, mapped with the Models table in [`claude-code.md`](./claude-code.md), next to this file. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
 | `model` with a `gemini-*`, GPT or other non-Claude slug | Keep `--agent claude` and omit `--model`, so the worker runs on Claude's own default. Say so in your reply. |
 | `run_in_background: true` | Omit. Every worker runs on its own and Orca wakes you. |
 | `resume` | Start a fresh worker with the earlier report in its brief, per **Fresh subagents by default**. Message a live worker with `orca orchestration send --to dispatch:<dispatch_id> --subject <text> --body-file <file>` only when the work needs its state. |
