@@ -28,3 +28,7 @@
 ## 보고
 | 기능 | 결과 | 확인한 것 (명령과 실패 수) | 사람이 볼 것 |
 | --- | --- | --- | --- |
+| 1. Orca 연결 | 통과, 합침 (검증 1회) | `docs/harness/orca.md`의 Orca 명령·옵션을 `orca orchestration <cmd> --help`와 대조해 모두 있음. 실제 실행 2번: `--worktree current`로 띄운 워커가 `worker_done` 보냄, 그 뒤 pstack을 Orca에 등록하고 `worker-start ... --worktree new-child --name orca-newchild-check --repo path:D:/Work/WSPlayGround/pstack --base-branch cycle-01 --agent claude`로 띄운 워커가 새 작업 폴더(브랜치 `Nexelon-JeonWS/orca-newchild-check`, a3caf81)에서 `worker_done` 보냄. 실패 0 | Orca 화면에 작업과 워커 탭이 뜨는지. 다른 저장소에서 띄울 때는 문서 명령에 `--repo`가 하나 더 필요함(대상 저장소 안에서는 불필요). 이 컴퓨터의 Serena가 작업 폴더마다 `.serena/`를 만들어 `orca worktree rm`이 `--force` 없이는 실패함. 막지 않는 지적: 문서가 swarm·arena·interrogate의 일꾼을 모두 "runner"라고 부름 |
+| 6. 사람의 언어로 | 통과, 합침 (검증 1회) | 파일 네 곳에 문장 하나씩만 들어감(diff 확인). 영어로 지시한 Orca 워커가 한국어로 보고함 | 다음 PR 본문이 한국어로 나오는지 |
+| 2. Windows에서 돌게 | 통과, 합침 (검증 1회) | `bun test` (skills/poteto-mode/scripts): 고치기 전 55 통과 1 실패 → 56 통과 0 실패. `bun run typecheck` 0. `worktree-audit.sh`: 고치기 전 최근 대화가 있는 작업 폴더도 "지워도 됨" → 고친 뒤 "최근 대화 있음" (재현 저장소로 확인). log.sh, watch-pr, statechart 한 번씩 실행 | `jq`, `ripgrep` 설치(README "Requirements on Windows"). statechart의 실제 모델 검사는 Java 도구 다운로드가 필요해 안 돌림. 막지 않는 지적: README의 Node 버전 범위가 statechart 문서와 조금 다름(23.0–23.5 포함) |
+| 4. Unity 자동 시험 틀 | 통과, 합침 (검증 2회, 1회 불통과 후 고침) | 검증이 스킬 문서만 보고 임시 저장소에서 따라 함: 빌드·테스트 통과, 테스트를 깨면 실패(종료 1), 되돌리면 통과. `codex-policy.py --check` 0. 첫 검증에서 "테스트 줄만 다시 돌리면 깨진 테스트가 통과로 나오는" 문제를 잡아 한 줄 고침 | 실제 GitHub에서 초록불이 뜨는지는 다음 주기 OpenSea 첫 PR에서 |
