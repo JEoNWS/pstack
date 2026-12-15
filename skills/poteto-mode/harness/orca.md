@@ -11,7 +11,7 @@ Before you use an Orca command, check it against `orca orchestration <command> -
 | A `poteto-agent` that writes or verifies code in its own worktree | Orca worker |
 | A runner in `swarm`, `arena` or `interrogate` | Orca worker |
 | A verifier in the `shipping`, `autopilot-full` or `autopilot-stack` playbook | Orca worker |
-| A short read-only look, such as `how` or `recall`, or any `readonly: true` Task | Session subagent, mapped by your harness file |
+| A short read-only look, such as `how` or `recall`, or any `readonly: true` Task | Session subagent, mapped by the Harness section of `SKILL.md` |
 
 Run at most 2 Orca workers at once. Start the next one when a worker reports.
 
