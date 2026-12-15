@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Install watch-pr dependencies
+        working-directory: skills/poteto-mode/scripts
+        run: bun install --frozen-lockfile
+      - name: Test watch-pr
+        working-directory: skills/poteto-mode/scripts
+        run: bun test
+      - name: Typecheck watch-pr
+        working-directory: skills/poteto-mode/scripts
+        run: bun run typecheck
+      - name: Check Codex openai.yaml policy
+        run: python3 mirror-assets/codex-policy.py --check
