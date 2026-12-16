@@ -68,10 +68,10 @@ perf-issue: claude-opus-5-5-xhigh-fast
 hillclimb: claude-opus-5-5-xhigh-fast
 judgment and prose: claude-opus-5-5-xhigh-fast
 arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
-arena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-neon-xhigh
+arena cross-judge pool: claude-opus-5-5-high-fast, gpt-6.3-astra-high, gemini-4-neon-xhigh
 swarm workers: claude-opus-5-5-high-fast
 verifiers: claude-opus-5-5-high-fast, gpt-6.3-astra-high
-interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
+interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gpt-6.3-astra-high, gpt-6.2-sol-high, gemini-4-neon-xhigh
 ```
 
 ### 6. Confirm
