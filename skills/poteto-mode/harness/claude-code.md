@@ -34,7 +34,7 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | --- | --- |
 | `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
 | A `gpt-*` slug, such as `gpt-6.3-astra-high` | In Orca, follow `orca.md`. Elsewhere `Agent` runs only Claude, so run Codex with `Bash` and `run_in_background: true`: `codex exec -m gpt-6.3-astra -c model_reasoning_effort=high -s workspace-write -C <worktree> -o <report file> - < <brief file>`. The model is the slug without its last token, and the effort is that token. Read the report file when it finishes. Its sandbox has the limits that `orca.md` describes for a Codex worker, so give it the same brief line and do its commit, push, PR, and PR comment yourself. If `codex --version` fails, use the role's next entry, and say so. |
-| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
+| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. When the seat must come from another vendor than the author or the parent, as a verifier, an `interrogate` reviewer, or an `arena` cross-judge does, drop that entry instead and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
 | A role value `<model> <effort>`, such as `opus high` | `model: "opus"` and `effort: "high"`. |

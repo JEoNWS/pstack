@@ -37,7 +37,7 @@ orca orchestration worker-start --environment local --spec-file <file> --task-ti
 | `cloud_base_branch: <b>` | `--base-branch <b>`. Without it, pass the branch the work starts from. |
 | `model` with a Claude slug, or no `model` | `--agent claude`, with `--model` and `--effort` for a Claude slug, mapped with the Models table in [`claude-code.md`](./claude-code.md), next to this file. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
 | `model` with a `gpt-*` slug | `--agent codex`, `--model` the slug without its last token, `--effort` that last token. `gpt-6.3-astra-high` is `--agent codex --model gpt-6.3-astra --effort high`. |
-| `model` with a `gemini-*` or other slug | Keep `--agent claude` and omit `--model`, so the worker runs on Claude's own default. Say so in your reply. |
+| `model` with a `gemini-*` or other slug | Keep `--agent claude` and omit `--model`, so the worker runs on Claude's own default. Say so in your reply. When the seat must come from another vendor than the author or the parent, as a verifier, an `interrogate` reviewer, or an `arena` cross-judge does, drop that entry instead and say so. |
 | `run_in_background: true` | Omit. Every worker runs on its own and Orca wakes you. |
 | `resume` | Start a fresh worker with the earlier report in its brief, per **Fresh subagents by default**. Message a live worker with `orca orchestration send --to dispatch:<dispatch_id> --subject <text> --body-file <file>` only when the work needs its state. |
 | `file_attachments` | List the paths in the brief. |
