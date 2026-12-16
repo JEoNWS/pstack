@@ -17,7 +17,7 @@ Run at most 2 Orca workers at once. Start the next one when a worker reports.
 
 ## Starting a worker
 
-1. Write the brief to a file with your file tool. Its first line is `Read <skill>/worker.md before anything else.` For a `poteto-agent`, the second line is `Read <skill>/SKILL.md in full, including its Principles section, before any work.` Then give the goal, the task, the branch, and the evidence that proves it is done.
+1. Write the brief to a file with your file tool. Its first line is `Read <skill>/worker.md before anything else.` For a `poteto-agent`, the second line is `Read <skill>/SKILL.md in full, including its Principles section, before any work.` Then give the goal, the task, the branch, and the evidence that proves it is done. For a Codex worker, add: `Run no git commit, git push or gh, open no PR and start no verifier. Request escalated permissions for no command except orca. When a command fails in the sandbox, report the failure. Leave your changes uncommitted and list the changed files in your report.` Codex's sandbox can write only inside its worktree and cannot reach GitHub, so you commit a Codex worker's changes in its worktree, push, and open its PR per `playbooks/opening-a-pr.md`, and you post a Codex verifier's verdict as its PR comment.
 2. Start the worker from your own workspace. Pick `--agent` with the `model` rows under Task fields. Pass `--task-title`, because without it Orca titles the Task with the brief's first line, the same `worker.md` line for every worker.
 
 ```text
