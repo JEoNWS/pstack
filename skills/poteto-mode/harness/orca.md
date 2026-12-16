@@ -18,10 +18,10 @@ Run at most 2 Orca workers at once. Start the next one when a worker reports.
 ## Starting a worker
 
 1. Write the brief to a file with your file tool. Its first line is `Read <skill>/worker.md before anything else.` For a `poteto-agent`, the second line is `Read <skill>/SKILL.md in full, including its Principles section, before any work.` Then give the goal, the task, the branch, and the evidence that proves it is done.
-2. Start the worker from your own workspace. Pass `--task-title`, because without it Orca titles the Task with the brief's first line, the same `worker.md` line for every worker.
+2. Start the worker from your own workspace. Pick `--agent` with the `model` rows under Task fields. Pass `--task-title`, because without it Orca titles the Task with the brief's first line, the same `worker.md` line for every worker.
 
 ```text
-orca orchestration worker-start --environment local --spec-file <file> --task-title <title> --worktree new-child --name <name> --base-branch <branch> --agent claude
+orca orchestration worker-start --environment local --spec-file <file> --task-title <title> --worktree new-child --name <name> --base-branch <branch> --agent <agent>
 ```
 
 3. Read the receipt. Note its dispatch id. If the receipt has `next`, follow it. If the start fails, do not run it again. Read `failedStage` and load `references/recovery-and-cleanup.md` with `orca skills get orchestration --reference references/recovery-and-cleanup.md`.
@@ -35,8 +35,9 @@ orca orchestration worker-start --environment local --spec-file <file> --task-ti
 | `subagent_type` | No flag. A `poteto-agent` gets the second brief line. |
 | `environment: "cloud"` or `"local"` | `--environment local --worktree new-child --name <name>`. Orca makes a new worktree under yours. |
 | `cloud_base_branch: <b>` | `--base-branch <b>`. Without it, pass the branch the work starts from. |
-| `model` with a Claude slug | `--model` and `--effort`, mapped with the Models table in [`claude-code.md`](./claude-code.md), next to this file. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
-| `model` with a `gemini-*`, GPT or other non-Claude slug | Keep `--agent claude` and omit `--model`, so the worker runs on Claude's own default. Say so in your reply. |
+| `model` with a Claude slug, or no `model` | `--agent claude`, with `--model` and `--effort` for a Claude slug, mapped with the Models table in [`claude-code.md`](./claude-code.md), next to this file. `claude-opus-5-5-xhigh-fast` is `--model opus --effort xhigh`. |
+| `model` with a `gpt-*` slug | `--agent codex`, `--model` the slug without its last token, `--effort` that last token. `gpt-6.3-astra-high` is `--agent codex --model gpt-6.3-astra --effort high`. |
+| `model` with a `gemini-*` or other slug | Keep `--agent claude` and omit `--model`, so the worker runs on Claude's own default. Say so in your reply. |
 | `run_in_background: true` | Omit. Every worker runs on its own and Orca wakes you. |
 | `resume` | Start a fresh worker with the earlier report in its brief, per **Fresh subagents by default**. Message a live worker with `orca orchestration send --to dispatch:<dispatch_id> --subject <text> --body-file <file>` only when the work needs its state. |
 | `file_attachments` | List the paths in the brief. |
